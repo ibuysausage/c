@@ -1,1 +1,109 @@
-[]
+[
+  {
+    "file": "main.c",
+    "arguments": [
+      "/nix/store/ifybrwbk9v444cbc1nw2w40l7dfkxpjd-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "main",
+      "main.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "main"
+  },
+  {
+    "file": "avg.c",
+    "arguments": [
+      "/nix/store/ifybrwbk9v444cbc1nw2w40l7dfkxpjd-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "avg",
+      "avg.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "avg"
+  },
+  {
+    "file": "guess.c",
+    "arguments": [
+      "/nix/store/ifybrwbk9v444cbc1nw2w40l7dfkxpjd-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "guess",
+      "guess.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "guess"
+  },
+  {
+    "file": "ls.c",
+    "arguments": [
+      "/nix/store/ifybrwbk9v444cbc1nw2w40l7dfkxpjd-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "ls",
+      "ls.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "ls"
+  },
+  {
+    "file": "name.c",
+    "arguments": [
+      "/nix/store/ifybrwbk9v444cbc1nw2w40l7dfkxpjd-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "name",
+      "name.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "name"
+  },
+  {
+    "file": "vol-area.c",
+    "arguments": [
+      "/nix/store/ifybrwbk9v444cbc1nw2w40l7dfkxpjd-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "vol-area",
+      "vol-area.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "vol-area"
+  },
+  {
+    "file": "gui.c",
+    "arguments": [
+      "/nix/store/ifybrwbk9v444cbc1nw2w40l7dfkxpjd-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "gui",
+      "gui.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g",
+      "-I",
+      "/home/byte/.local/include"
+    ],
+    "directory": "/home/byte/c",
+    "output": "gui"
+  }
+]
