@@ -4,10 +4,13 @@
 # but descend into directories
 !*/
 
-# whitelist C sources and Makefiles
+# whitelist C sources and Makefiles + raylib stuffn
 !*.c
 !*.h
 !Makefile
+!raylib/
+!compile_commands.json
+
 
 # keep the gitignore itself
 !.gitignore
