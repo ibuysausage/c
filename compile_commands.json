@@ -101,7 +101,7 @@
       "-Wextra",
       "-g",
       "-I",
-      "./raylib/src/"
+      "./raylib-6.2/src/"
     ],
     "directory": "/home/byte/c",
     "output": "gui"

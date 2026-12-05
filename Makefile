@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -std=c99 -Wall -Wextra -g
 
-RAYLIB ?= ./raylib/src/
+RAYLIB ?= ./raylib-6.2/src/
 
 FILES = main avg guess ls name vol-area gui
 
