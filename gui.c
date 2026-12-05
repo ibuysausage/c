@@ -10,5 +10,6 @@ int main (void)
   while (!WindowShouldClose ())
     {
       ClearBackground (BLACK);
+      DrawText ("Hi", 100, 100, 40, MAGENTA);
     }
 }
