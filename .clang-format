@@ -1,2 +1,3 @@
 BasedOnStyle: GNU
-AlwaysBreakAfterDefinitionReturnType: Never
+AlwaysBreakAfterReturnType: None
+AlwaysBreakAfterDefinitionReturnType: None
