@@ -1,9 +1,7 @@
 CC = gcc
 CFLAGS = -std=c99 -Wall -Wextra -g
 
-RAYLIB ?= $(HOME)/.local
-RAYLIB_INCLUDE_DIR ?= $(RAYLIB)/include
-RAYLIB_LIB_DIR ?= $(RAYLIB)/lib
+RAYLIB ?= ./raylib/src/
 
 FILES = main avg guess ls name vol-area gui
 
@@ -31,4 +29,4 @@ vol-area: vol-area.c
 	$(CC) -o vol-area vol-area.c $(CFLAGS)
 
 gui: gui.c
-	$(CC) -o gui gui.c $(CFLAGS) -I $(RAYLIB_INCLUDE_DIR) -L $(RAYLIB_LIB_DIR) -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+	$(CC) -o gui gui.c $(CFLAGS) -I $(RAYLIB) -L $(RAYLIB) -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
