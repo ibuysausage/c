@@ -1,3 +1,4 @@
 BasedOnStyle: GNU
 AlwaysBreakAfterReturnType: None
 AlwaysBreakAfterDefinitionReturnType: None
+SpaceBeforeParens: Never

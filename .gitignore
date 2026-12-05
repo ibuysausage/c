@@ -1,5 +1,6 @@
 .direnv/
 raylib-6.2/
+.cache/
 
 avg
 guess
