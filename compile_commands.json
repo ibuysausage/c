@@ -90,12 +90,12 @@
     "output": "vol-area"
   },
   {
-    "file": "gui.c",
+    "file": "gui-guess.c",
     "arguments": [
       "/nix/store/ifybrwbk9v444cbc1nw2w40l7dfkxpjd-gcc-wrapper-16.2.0/bin/gcc",
       "-o",
-      "gui",
-      "gui.c",
+      "gui-guess",
+      "gui-guess.c",
       "-std=c99",
       "-Wall",
       "-Wextra",
@@ -104,6 +104,6 @@
       "./raylib-6.2/src/"
     ],
     "directory": "/home/byte/c",
-    "output": "gui"
+    "output": "gui-guess"
   }
 ]
