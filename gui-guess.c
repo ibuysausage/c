@@ -30,13 +30,15 @@ int main(void)
   const int screenHeight = 500;
   Prompt.x = screenWidth / 2 - 70;
   Prompt.y = 100;
+  Prompt.fsize = 40;
 
   unsigned int letterCount = 0;
   char input[MAX_LETTER_COUNT + 1] = "\0";
   char *endptr;
 
-  SetTargetFPS(60);
   InitWindow(screenWidth, screenHeight, "main");
+  SetWindowState(FLAG_WINDOW_RESIZABLE);
+  SetTargetFPS(60);
 
   while(!WindowShouldClose())
     {
@@ -89,13 +91,13 @@ int main(void)
       DrawText(input, textBox.x + 5, textBox.y + 5, 40, MAGENTA);
 
       if(strcmp(status, "guess") == 0)
-        DrawText("Guess!", Prompt.x, Prompt.y, 40, MAGENTA);
+        DrawText("Guess!", Prompt.x, Prompt.y, Prompt.fsize, MAGENTA);
       else if(strcmp(status, "high") == 0)
-        DrawText("Too High!", Prompt.x, Prompt.y, 40, RED);
+        DrawText("Too High!", Prompt.x, Prompt.y, Prompt.fsize, RED);
       else if(strcmp(status, "low") == 0)
-        DrawText("Too Low!", Prompt.x, Prompt.y, 40, YELLOW);
+        DrawText("Too Low!", Prompt.x, Prompt.y, Prompt.fsize, YELLOW);
       else if(strcmp(status, "correct") == 0)
-        DrawText("You Win!", Prompt.x, Prompt.y, 40, GREEN);
+        DrawText("You Win!", Prompt.x, Prompt.y, Prompt.fsize, GREEN);
 
       EndDrawing();
     }
