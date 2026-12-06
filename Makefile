@@ -3,7 +3,7 @@ CFLAGS = -std=c99 -Wall -Wextra -g
 
 RAYLIB ?= ./raylib-6.2/src/
 
-FILES = main avg guess ls name vol-area gui
+FILES = main avg guess ls name vol-area gui-guess
 
 all: $(FILES)
 
@@ -28,5 +28,5 @@ name: name.c
 vol-area: vol-area.c
 	$(CC) -o vol-area vol-area.c $(CFLAGS)
 
-gui: gui.c
-	$(CC) -o gui gui.c $(CFLAGS) -I $(RAYLIB) -L $(RAYLIB) -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+gui-guess: gui-guess.c
+	$(CC) -o gui-guess gui-guess.c $(CFLAGS) -I $(RAYLIB) -L $(RAYLIB) -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
