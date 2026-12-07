@@ -1,5 +1,4 @@
-// TODO: Center everything
-// TODO: Add attempts
+// TODO: Center box & input
 
 #include "raylib.h"
 #include <stdlib.h>
