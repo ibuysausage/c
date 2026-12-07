@@ -1,9 +1,8 @@
 // TODO: Center box & input
-
+#include "functions.h"
 #include "raylib.h"
 #include <stdlib.h>
 #include <string.h>
-#include <time.h>
 
 #define MAX_LETTER_COUNT 3
 
@@ -14,14 +13,6 @@ struct status
   int fsize;
   int width;
 } Prompt;
-
-int randNum(unsigned int min, unsigned int max)
-{
-  srand(time(NULL));
-  const unsigned short int num = rand() % (max - min + 1) + min;
-
-  return num;
-}
 
 int main(void)
 {
@@ -134,4 +125,5 @@ int main(void)
     }
 
   CloseWindow();
+  return 0;
 }

@@ -29,7 +29,7 @@ vol-area: vol-area.c
 	$(CC) -o vol-area vol-area.c $(CFLAGS)
 
 gui-guess: guessing/gui-guess.c
-	$(CC) -o gui-guess guessing/gui-guess.c $(CFLAGS) -I $(RAYLIB) -L $(RAYLIB) -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+	$(CC) -o gui-guess guessing/gui-guess.c guessing/functions.c $(CFLAGS) -I $(RAYLIB) -L $(RAYLIB) -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 triangle: triangle.c
 	$(CC) -o triangle triangle.c $(CFLAGS) -I $(RAYLIB) -L $(RAYLIB) -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
