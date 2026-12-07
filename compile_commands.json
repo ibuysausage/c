@@ -30,12 +30,12 @@
     "output": "avg"
   },
   {
-    "file": "guess.c",
+    "file": "guessing/guess.c",
     "arguments": [
       "/nix/store/ifybrwbk9v444cbc1nw2w40l7dfkxpjd-gcc-wrapper-16.2.0/bin/gcc",
       "-o",
       "guess",
-      "guess.c",
+      "guessing/guess.c",
       "-std=c99",
       "-Wall",
       "-Wextra",
@@ -90,12 +90,12 @@
     "output": "vol-area"
   },
   {
-    "file": "gui-guess.c",
+    "file": "guessing/gui-guess.c",
     "arguments": [
       "/nix/store/ifybrwbk9v444cbc1nw2w40l7dfkxpjd-gcc-wrapper-16.2.0/bin/gcc",
       "-o",
       "gui-guess",
-      "gui-guess.c",
+      "guessing/gui-guess.c",
       "-std=c99",
       "-Wall",
       "-Wextra",

@@ -15,19 +15,23 @@ struct status
   int width;
 } Prompt;
 
-int main(void)
+int randNum(unsigned int min, unsigned int max)
 {
   srand(time(NULL));
-  const int min = 1;
-  const int max = 100;
-
   const unsigned short int num = rand() % (max - min + 1) + min;
+
+  return num;
+}
+
+int main(void)
+{
+  const unsigned short int num = randNum(1, 100);
+
   unsigned int attemps = 0;
+  static unsigned short int guess = 0;
 
   const int screenWidth = 500;
   const int screenHeight = 500;
-
-  static unsigned short int guess = 0;
 
   unsigned int letterCount = 0;
   char input[MAX_LETTER_COUNT + 1] = "\0";
