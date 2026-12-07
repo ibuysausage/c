@@ -1,4 +1,5 @@
 // TODO: Center everything
+// TODO: Add attempts
 
 #include "raylib.h"
 #include <stdlib.h>
@@ -12,6 +13,7 @@ struct status
   int x;
   int y;
   int fsize;
+  int width;
 } Prompt;
 
 int main(void)
@@ -21,16 +23,12 @@ int main(void)
   const int max = 100;
 
   const unsigned short int num = rand() % (max - min + 1) + min;
-  // unsigned int attemps = 0;
-
-  char *status = "guess";
-  static unsigned short int guess = 0;
+  unsigned int attemps = 0;
 
   const int screenWidth = 500;
   const int screenHeight = 500;
-  Prompt.x = screenWidth / 2 - 70;
-  Prompt.y = 100;
-  Prompt.fsize = 40;
+
+  static unsigned short int guess = 0;
 
   unsigned int letterCount = 0;
   char input[MAX_LETTER_COUNT + 1] = "\0";
@@ -39,6 +37,12 @@ int main(void)
   InitWindow(screenWidth, screenHeight, "main");
   SetWindowState(FLAG_WINDOW_RESIZABLE);
   SetTargetFPS(60);
+
+  char *status = "guess";
+  Prompt.fsize = 40;
+  Prompt.width = MeasureText("Guess!", Prompt.fsize);
+  Prompt.x = screenWidth / 2 - Prompt.width / 2;
+  Prompt.y = 100;
 
   while(!WindowShouldClose())
     {
@@ -71,16 +75,34 @@ int main(void)
           guess = strtol(input, &endptr, 10);
 
           if(guess > num)
-            status = "high";
+            {
+              status = "high";
+              Prompt.width = MeasureText("Too High!", Prompt.fsize);
+            }
           else if(guess < num && guess != 0)
-            status = "low";
+            {
+              status = "low";
+              Prompt.width = MeasureText("Too Low!", Prompt.fsize);
+            }
           else if(guess == num)
-            status = "correct";
+            {
+              status = "correct";
+              Prompt.width = MeasureText("You Win!", Prompt.fsize);
+            }
           else
-            status = "guess";
+            {
+              status = "guess";
+              Prompt.width = MeasureText("Guess!", Prompt.fsize);
+            }
+
+          Prompt.x = screenWidth / 2 - Prompt.width / 2;
+
+          // Finds prompt width for centering
 
           input[0] = '\0';
           letterCount = 0;
+
+          attemps++;
         }
 
       BeginDrawing();
@@ -97,7 +119,13 @@ int main(void)
       else if(strcmp(status, "low") == 0)
         DrawText("Too Low!", Prompt.x, Prompt.y, Prompt.fsize, YELLOW);
       else if(strcmp(status, "correct") == 0)
-        DrawText("You Win!", Prompt.x, Prompt.y, Prompt.fsize, GREEN);
+        {
+          DrawText("You Win!", Prompt.x, Prompt.y, Prompt.fsize, GREEN);
+          Prompt.width = MeasureText("Attemps:   ", Prompt.fsize);
+          Prompt.x = screenWidth / 2 - Prompt.width / 2;
+          DrawText(TextFormat("Attempts: %d", attemps), Prompt.x,
+                   Prompt.y + 50, Prompt.fsize, WHITE);
+        }
 
       EndDrawing();
     }
