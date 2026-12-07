@@ -1,29 +1,28 @@
-#include <stdio.h>
-#include <string.h>
+#include "raylib.h"
 
-int main(void) {
-  char buff[10];
-  char other[10];
+int main(void)
+{
+  InitWindow(600, 600, "main");
+  SetTargetFPS(60);
 
-  // Demonstrating the stdin leftover
-  printf("Enter in a string: ");
+  float cx = GetScreenWidth() / 2.0f;
+  float cy = GetScreenHeight() / 2.0f;
 
-  fgets(buff, sizeof(buff), stdin);
-  printf("Buff is %s\n", buff);
+  // center y + 100 from top
+  // Causes all  points to be 100 from side making it centered
+  int space = 130;
+  Vector2 v1 = { cx, cy - space };
+  Vector2 v2 = { cx - space, cy + space };
+  Vector2 v3 = { cx + space, cy + space };
 
-  int c;
-  while ((c = getchar()) != '\n' && c != EOF)
-    ;
+  while(!WindowShouldClose())
+    {
+      BeginDrawing();
+      ClearBackground(WHITE);
+      DrawTriangle(v1, v2, v3, YELLOW);
+      EndDrawing();
+    }
 
-  printf("Enter in a string: ");
-  fgets(other, sizeof(other), stdin);
-  printf("other is: %s", other);
-
-  // Demonstrating how to get rid of stdin newline
-  other[strcspn(other, "\n")] = 0;
-  // The exclamation mark will be put after the $string\n. so newline will be
-  // created then ! will be appended
-  printf("other is: %s!\n", other);
-  // Also remember that if using atoi you don't need strcspn cus atoi stop
-  // parsing at first non digit, same as strtol
+  CloseWindow();
+  return 0;
 }
