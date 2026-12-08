@@ -1,4 +1,7 @@
 // TODO: Center box & input
+// TOOD: Center attemps
+// TODO: make replay or exit button
+
 #include "functions.h"
 #include "raylib.h"
 #include <stdlib.h>
@@ -91,8 +94,6 @@ int main(void)
 
           Prompt.x = screenWidth / 2 - Prompt.width / 2;
 
-          // Finds prompt width for centering
-
           input[0] = '\0';
           letterCount = 0;
 
@@ -115,10 +116,10 @@ int main(void)
       else if(strcmp(status, "correct") == 0)
         {
           DrawText("You Win!", Prompt.x, Prompt.y, Prompt.fsize, GREEN);
-          Prompt.width = MeasureText("Attemps:   ", Prompt.fsize);
-          Prompt.x = screenWidth / 2 - Prompt.width / 2;
           DrawText(TextFormat("Attempts: %d", attemps), Prompt.x,
                    Prompt.y + 50, Prompt.fsize, WHITE);
+
+          DrawText("Replay?", textBox.x, textBox.y, 40, BLUE);
         }
 
       EndDrawing();
