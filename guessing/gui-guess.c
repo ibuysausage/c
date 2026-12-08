@@ -1,9 +1,9 @@
 // TODO: Center box & input
-// TOOD: Center attemps
 // TODO: make replay or exit button
 
 #include "functions.h"
 #include "raylib.h"
+#include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -19,10 +19,9 @@ struct status
 
 int main(void)
 {
-  const unsigned short int num = randNum(1, 100);
-
-  unsigned int attemps = 0;
+  unsigned short int num = randNum(1, 100);
   static unsigned short int guess = 0;
+  unsigned int attemps = 0;
 
   const int screenWidth = 500;
   const int screenHeight = 500;
@@ -32,11 +31,11 @@ int main(void)
   char *endptr;
 
   InitWindow(screenWidth, screenHeight, "main");
-  SetWindowState(FLAG_WINDOW_RESIZABLE);
   SetTargetFPS(60);
 
+  bool mouseOnText = false;
   char *status = "guess";
-  Prompt.fsize = 40;
+  Prompt.fsize = 45;
   Prompt.width = MeasureText("Guess!", Prompt.fsize);
   Prompt.x = screenWidth / 2 - Prompt.width / 2;
   Prompt.y = 100;
@@ -100,12 +99,25 @@ int main(void)
           attemps++;
         }
 
+      const char *attemptText = TextFormat("Attempts: %d", attemps);
+      int attemptWidth = MeasureText(attemptText, Prompt.fsize);
+      int attemptX = screenWidth / 2 - attemptWidth / 2;
+
+      // :skull: idk what kind of abomination this math is.
+      // IT WORKS THOUGH CHAT. supposed to be like 2/4 of screen or smth.
+      Rectangle inputBox = { screenWidth / 2.0f - screenWidth / 4.0f, 370,
+                             screenWidth * 2.0f / 4.0f, 50 };
+
+      if(CheckCollisionPointRec(GetMousePosition(), inputBox))
+        mouseOnText = true;
+      else
+        mouseOnText = false;
+
       BeginDrawing();
 
-      Rectangle textBox = { (screenWidth - 260) / 2.0f, 370, 260, 80 };
       ClearBackground(BLACK);
-      DrawRectangleRec(textBox, LIGHTGRAY);
-      DrawText(input, textBox.x + 5, textBox.y + 5, 40, MAGENTA);
+      DrawRectangleRec(inputBox, LIGHTGRAY);
+      DrawText(input, inputBox.x + 5, inputBox.y + 5, Prompt.fsize, MAGENTA);
 
       if(strcmp(status, "guess") == 0)
         DrawText("Guess!", Prompt.x, Prompt.y, Prompt.fsize, MAGENTA);
@@ -116,10 +128,27 @@ int main(void)
       else if(strcmp(status, "correct") == 0)
         {
           DrawText("You Win!", Prompt.x, Prompt.y, Prompt.fsize, GREEN);
-          DrawText(TextFormat("Attempts: %d", attemps), Prompt.x,
-                   Prompt.y + 50, Prompt.fsize, WHITE);
+          DrawText(attemptText, attemptX, Prompt.y + 50, Prompt.fsize, WHITE);
 
-          DrawText("Replay?", textBox.x, textBox.y, 40, BLUE);
+          Prompt.width = MeasureText("Replay?", Prompt.fsize);
+
+          Prompt.x = screenWidth / 2 - Prompt.width / 2;
+
+          DrawText("Replay?", Prompt.x, inputBox.y, Prompt.fsize, BLUE);
+          if(mouseOnText == true && IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+            {
+
+              num = randNum(1, 100);
+              guess = 0;
+              attemps = 0;
+              letterCount = 0;
+              mouseOnText = false;
+              status = "guess";
+              Prompt.fsize = 45;
+              Prompt.width = MeasureText("Guess!", Prompt.fsize);
+              Prompt.x = screenWidth / 2 - Prompt.width / 2;
+              Prompt.y = 100;
+            }
         }
 
       EndDrawing();
