@@ -1,8 +1,9 @@
 // TODO: Center box & input
-// TODO: make replay or exit button
+// TODO: Add attempt high score count
 
 #include "functions.h"
 #include "raylib.h"
+#include <limits.h>
 #include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
@@ -22,6 +23,7 @@ int main(void)
   unsigned short int num = randNum(1, 100);
   static unsigned short int guess = 0;
   unsigned int attemps = 0;
+  unsigned int attemptLow = UINT_MAX;
 
   const int screenWidth = 500;
   const int screenHeight = 500;
@@ -74,16 +76,22 @@ int main(void)
             {
               status = "high";
               Prompt.width = MeasureText("Too High!", Prompt.fsize);
+              attemps++;
             }
           else if(guess < num && guess != 0)
             {
               status = "low";
               Prompt.width = MeasureText("Too Low!", Prompt.fsize);
+              attemps++;
             }
           else if(guess == num)
             {
               status = "correct";
               Prompt.width = MeasureText("You Win!", Prompt.fsize);
+              attemps++;
+
+              if(attemps < attemptLow)
+                attemptLow = attemps;
             }
           else
             {
@@ -95,12 +103,13 @@ int main(void)
 
           input[0] = '\0';
           letterCount = 0;
-
-          attemps++;
         }
 
       const char *attemptText = TextFormat("Attempts: %d", attemps);
+      const char *attemptHigh = TextFormat("Low-Score: %u", attemptLow);
+      int attemptHighWidth = MeasureText(attemptHigh, Prompt.fsize);
       int attemptWidth = MeasureText(attemptText, Prompt.fsize);
+      int attemptHighX = screenWidth / 2 - attemptHighWidth / 2;
       int attemptX = screenWidth / 2 - attemptWidth / 2;
 
       // :skull: idk what kind of abomination this math is.
@@ -129,6 +138,8 @@ int main(void)
         {
           DrawText("You Win!", Prompt.x, Prompt.y, Prompt.fsize, GREEN);
           DrawText(attemptText, attemptX, Prompt.y + 50, Prompt.fsize, WHITE);
+          DrawText(attemptHigh, attemptHighX, Prompt.y + 100, Prompt.fsize,
+                   WHITE);
 
           Prompt.width = MeasureText("Replay?", Prompt.fsize);
 
@@ -137,7 +148,6 @@ int main(void)
           DrawText("Replay?", Prompt.x, inputBox.y, Prompt.fsize, BLUE);
           if(mouseOnText == true && IsMouseButtonDown(MOUSE_BUTTON_LEFT))
             {
-
               num = randNum(1, 100);
               guess = 0;
               attemps = 0;
