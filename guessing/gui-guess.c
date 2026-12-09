@@ -1,5 +1,4 @@
-// TODO: Center box & input
-// TODO: Add attempt high score count
+// TODO: Make wind resizble & center text/prompton resize
 
 #include "functions.h"
 #include "raylib.h"
