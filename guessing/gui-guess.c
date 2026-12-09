@@ -24,18 +24,24 @@ int main(void)
   unsigned int attemps = 0;
   unsigned int attemptLow = UINT_MAX;
 
-  const int screenWidth = 500;
-  const int screenHeight = 500;
+  int screenWidth = 500;
+  int screenHeight = 500;
 
   unsigned int letterCount = 0;
   char input[MAX_LETTER_COUNT + 1] = "\0";
   char *endptr;
 
-  InitWindow(screenWidth, screenHeight, "main");
+  SetConfigFlags(FLAG_WINDOW_RESIZABLE);
   SetTargetFPS(60);
+
+  InitWindow(screenWidth, screenHeight, "GuessingGame");
+  SetWindowMinSize(screenWidth, screenHeight);
 
   bool mouseOnText = false;
   char *status = "guess";
+  char *promptText = "Guess!";
+  Color promptColor = MAGENTA;
+
   Prompt.fsize = 45;
   Prompt.width = MeasureText("Guess!", Prompt.fsize);
   Prompt.x = screenWidth / 2 - Prompt.width / 2;
@@ -43,6 +49,8 @@ int main(void)
 
   while(!WindowShouldClose())
     {
+      screenWidth = GetScreenWidth();
+      screenHeight = GetScreenHeight();
 
       int key = GetCharPressed();
 
@@ -74,19 +82,22 @@ int main(void)
           if(guess > num)
             {
               status = "high";
-              Prompt.width = MeasureText("Too High!", Prompt.fsize);
+              promptText = "Too High!";
+              promptColor = RED;
               attemps++;
             }
           else if(guess < num && guess != 0)
             {
               status = "low";
-              Prompt.width = MeasureText("Too Low!", Prompt.fsize);
+              promptText = "Too Low!";
+              promptColor = YELLOW;
               attemps++;
             }
           else if(guess == num)
             {
               status = "correct";
-              Prompt.width = MeasureText("You Win!", Prompt.fsize);
+              promptText = "You Win!";
+              promptColor = GREEN;
               attemps++;
 
               if(attemps < attemptLow)
@@ -95,14 +106,21 @@ int main(void)
           else
             {
               status = "guess";
-              Prompt.width = MeasureText("Guess!", Prompt.fsize);
+              promptText = "Guess!";
+              promptColor = MAGENTA;
             }
-
+          Prompt.width
+              = MeasureText(TextFormat("%s", promptText), Prompt.fsize);
           Prompt.x = screenWidth / 2 - Prompt.width / 2;
 
           input[0] = '\0';
           letterCount = 0;
         }
+
+      // The if  statement about just executes changing width
+      // & x if enter is pressed
+      Prompt.width = MeasureText(TextFormat("%s", promptText), Prompt.fsize);
+      Prompt.x = screenWidth / 2 - Prompt.width / 2;
 
       const char *attemptText = TextFormat("Attempts: %d", attemps);
       const char *attemptHigh = TextFormat("Low-Score: %u", attemptLow);
@@ -126,14 +144,16 @@ int main(void)
       ClearBackground(BLACK);
       DrawRectangleRec(inputBox, LIGHTGRAY);
       DrawText(input, inputBox.x + 5, inputBox.y + 5, Prompt.fsize, MAGENTA);
-
-      if(strcmp(status, "guess") == 0)
-        DrawText("Guess!", Prompt.x, Prompt.y, Prompt.fsize, MAGENTA);
-      else if(strcmp(status, "high") == 0)
-        DrawText("Too High!", Prompt.x, Prompt.y, Prompt.fsize, RED);
-      else if(strcmp(status, "low") == 0)
-        DrawText("Too Low!", Prompt.x, Prompt.y, Prompt.fsize, YELLOW);
-      else if(strcmp(status, "correct") == 0)
+      DrawText(TextFormat("%s", promptText), Prompt.x, Prompt.y, Prompt.fsize,
+               promptColor);
+      /*
+if(strcmp(status, "guess") == 0)
+DrawText("Guess!", Prompt.x, Prompt.y, Prompt.fsize, MAGENTA);
+else if(strcmp(status, "high") == 0)
+DrawText("Too High!", Prompt.x, Prompt.y, Prompt.fsize, RED);
+else if(strcmp(status, "low") == 0)
+DrawText("Too Low!", Prompt.x, Prompt.y, Prompt.fsize, YELLOW);*/
+      if(strcmp(status, "correct") == 0)
         {
           DrawText("You Win!", Prompt.x, Prompt.y, Prompt.fsize, GREEN);
           DrawText(attemptText, attemptX, Prompt.y + 50, Prompt.fsize, WHITE);
