@@ -113,8 +113,7 @@ int main(void)
           letterCount = 0;
         }
 
-      // The if  statement about just executes changing width
-      // & x if enter is pressed
+      // The if statement only executes changing width & x if enter is pressed
       Prompt.width
           = MeasureText(TextFormat("%s", Prompt.promptText), Prompt.fsize);
       Prompt.x = screenWidth / 2 - Prompt.width / 2;
