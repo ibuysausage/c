@@ -2,6 +2,7 @@
 
 #include "functions.h"
 #include "raylib.h"
+#include <iso646.h>
 #include <limits.h>
 #include <stdbool.h>
 #include <stdlib.h>
@@ -9,23 +10,27 @@
 
 #define MAX_LETTER_COUNT 3
 
+void reset(int screenWidth, unsigned short int *num);
+
+struct Prompt
+{
+  int x;
+  int y;
+  int fsize;
+  int width;
+  char *promptText;
+  Color promptColor;
+} Prompt;
+
+unsigned short int guess = 0;
+unsigned int attemps = 0;
+unsigned int letterCount = 0;
+bool mouseOnText = false;
+
 int main(void)
 {
-  struct Prompt
-  {
-    int x;
-    int y;
-    int fsize;
-    int width;
-    char *promptText;
-    Color promptColor;
-  } Prompt;
-
   unsigned short int num = randNum(1, 100);
-  static unsigned short int guess = 0;
-  unsigned int attemps = 0;
   unsigned int attemptLow = UINT_MAX;
-  unsigned int letterCount = 0;
   char input[MAX_LETTER_COUNT + 1] = "\0";
   char *endptr;
 
@@ -37,8 +42,6 @@ int main(void)
 
   InitWindow(screenWidth, screenHeight, "GuessingGame");
   SetWindowMinSize(screenWidth, screenHeight);
-
-  bool mouseOnText = false;
 
   Prompt.promptText = "Guess!";
   Prompt.promptColor = MAGENTA;
@@ -159,18 +162,7 @@ int main(void)
 
           DrawText("Replay?", Prompt.x, inputBox.y, Prompt.fsize, BLUE);
           if(mouseOnText == true && IsMouseButtonDown(MOUSE_BUTTON_LEFT))
-            {
-              num = randNum(1, 100);
-              guess = 0;
-              attemps = 0;
-              letterCount = 0;
-              mouseOnText = false;
-              Prompt.promptText = "Guess!";
-              Prompt.fsize = 45;
-              Prompt.width = MeasureText("Guess!", Prompt.fsize);
-              Prompt.x = screenWidth / 2 - Prompt.width / 2;
-              Prompt.y = 100;
-            }
+            reset(screenWidth, &num);
         }
 
       EndDrawing();
@@ -178,4 +170,18 @@ int main(void)
 
   CloseWindow();
   return 0;
+}
+
+void reset(int screenWidth, unsigned short int *num)
+{
+  *num = randNum(1, 100);
+  guess = 0;
+  attemps = 0;
+  letterCount = 0;
+  mouseOnText = false;
+  Prompt.promptText = "Guess!";
+  Prompt.fsize = 45;
+  Prompt.width = MeasureText("Guess!", Prompt.fsize);
+  Prompt.x = screenWidth / 2 - Prompt.width / 2;
+  Prompt.y = 100;
 }

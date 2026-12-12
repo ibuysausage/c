@@ -1,9 +1,10 @@
 #include <stdio.h>
+
 int main(void)
 {
-  char name[100 + 1] = "\0";
+  int i = 10;
+  int *pi = &i;
 
-  fgets(name, sizeof(name), stdin);
-  printf("%s", name);
+  printf("%p", pi);
   return 0;
 }
