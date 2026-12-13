@@ -1,4 +1,4 @@
-// TODO: Make wind resizble & center text/prompton resize
+// TODO: Make struct typedef for easier stuff & better naming on struct
 
 #include "functions.h"
 #include "raylib.h"
