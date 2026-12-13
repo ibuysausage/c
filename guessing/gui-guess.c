@@ -137,6 +137,9 @@ int main(void)
       else
         mouseOnText = false;
 
+      if(mouseOnText == true && IsMouseButtonDown(MOUSE_BUTTON_LEFT))
+        reset(screenWidth, &num);
+
       BeginDrawing();
 
       ClearBackground(BLACK);
@@ -159,8 +162,6 @@ int main(void)
           Prompt.x = screenWidth / 2 - Prompt.width / 2;
 
           DrawText("Replay?", Prompt.x, inputBox.y, Prompt.fsize, BLUE);
-          if(mouseOnText == true && IsMouseButtonDown(MOUSE_BUTTON_LEFT))
-            reset(screenWidth, &num);
         }
 
       EndDrawing();
@@ -182,4 +183,5 @@ void reset(int screenWidth, unsigned short int *num)
   Prompt.width = MeasureText("Guess!", Prompt.fsize);
   Prompt.x = screenWidth / 2 - Prompt.width / 2;
   Prompt.y = 100;
+  Prompt.promptColor = MAGENTA;
 }
