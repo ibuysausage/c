@@ -12,12 +12,10 @@
 
 void reset(int screenWidth, unsigned short int *num);
 
-struct Prompt
+struct Text
 {
-  int x;
-  int y;
-  int fsize;
-  int width;
+  int x, y;
+  int fsize, width;
   char *promptText;
   Color promptColor;
 } Prompt;
