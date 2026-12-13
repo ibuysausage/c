@@ -1,5 +1,3 @@
-// TODO: Make struct typedef for easier stuff & better naming on struct
-
 #include "functions.h"
 #include "raylib.h"
 #include <iso646.h>
@@ -11,29 +9,29 @@
 #define MAX_LETTER_COUNT 3
 
 void reset(int screenWidth, unsigned short int *num);
+void draw(void);
 
 struct Text
 {
-  int x, y;
-  int fsize, width;
+  int x, y, fsize, width;
   char *promptText;
   Color promptColor;
 } Prompt;
 
 unsigned short int guess = 0;
 unsigned int attemps = 0;
+unsigned int attemptLow = UINT_MAX;
 unsigned int letterCount = 0;
+int screenWidth = 500;
+int screenHeight = 500;
+char input[MAX_LETTER_COUNT + 1] = "\0";
 bool mouseOnText = false;
+Rectangle inputBox;
 
 int main(void)
 {
   unsigned short int num = randNum(1, 100);
-  unsigned int attemptLow = UINT_MAX;
-  char input[MAX_LETTER_COUNT + 1] = "\0";
   char *endptr;
-
-  int screenWidth = 500;
-  int screenHeight = 500;
 
   SetConfigFlags(FLAG_WINDOW_RESIZABLE);
   SetTargetFPS(60);
@@ -119,18 +117,9 @@ int main(void)
           = MeasureText(TextFormat("%s", Prompt.promptText), Prompt.fsize);
       Prompt.x = screenWidth / 2 - Prompt.width / 2;
 
-      // TODO: optimize this
-      const char *attemptText = TextFormat("Attempts: %d", attemps);
-      const char *attemptHigh = TextFormat("Low-Score: %u", attemptLow);
-      int attemptHighWidth = MeasureText(attemptHigh, Prompt.fsize);
-      int attemptWidth = MeasureText(attemptText, Prompt.fsize);
-      int attemptHighX = screenWidth / 2 - attemptHighWidth / 2;
-      int attemptX = screenWidth / 2 - attemptWidth / 2;
-
-      // :skull: idk what kind of abomination this math is.
-      // IT WORKS THOUGH CHAT. supposed to be like 2/4 of screen or smth.
-      Rectangle inputBox = { screenWidth / 2.0f - screenWidth / 4.0f, 370,
-                             screenWidth * 2.0f / 4.0f, 50 };
+      // 2/4 of screen or smth.
+      inputBox = (Rectangle){ screenWidth / 2.0f - screenWidth / 4.0f, 370,
+                              screenWidth * 2.0f / 4.0f, 50 };
 
       if(CheckCollisionPointRec(GetMousePosition(), inputBox))
         mouseOnText = true;
@@ -140,31 +129,7 @@ int main(void)
       if(mouseOnText == true && IsMouseButtonDown(MOUSE_BUTTON_LEFT))
         reset(screenWidth, &num);
 
-      BeginDrawing();
-
-      ClearBackground(BLACK);
-      DrawRectangleRec(inputBox, LIGHTGRAY);
-      DrawText(input, inputBox.x + 5, inputBox.y + 5, Prompt.fsize, MAGENTA);
-
-      DrawText(TextFormat("%s", Prompt.promptText), Prompt.x, Prompt.y,
-               Prompt.fsize, Prompt.promptColor);
-
-      if(strcmp(Prompt.promptText, "You Win!") == 0)
-        {
-          DrawText(TextFormat("%s", Prompt.promptText), Prompt.x, Prompt.y,
-                   Prompt.fsize, Prompt.promptColor);
-
-          DrawText(attemptText, attemptX, Prompt.y + 50, Prompt.fsize, WHITE);
-          DrawText(attemptHigh, attemptHighX, Prompt.y + 100, Prompt.fsize,
-                   WHITE);
-
-          Prompt.width = MeasureText("Replay?", Prompt.fsize);
-          Prompt.x = screenWidth / 2 - Prompt.width / 2;
-
-          DrawText("Replay?", Prompt.x, inputBox.y, Prompt.fsize, BLUE);
-        }
-
-      EndDrawing();
+      draw();
     }
 
   CloseWindow();
@@ -184,4 +149,40 @@ void reset(int screenWidth, unsigned short int *num)
   Prompt.x = screenWidth / 2 - Prompt.width / 2;
   Prompt.y = 100;
   Prompt.promptColor = MAGENTA;
+}
+
+void draw(void)
+{
+  // TODO: optimize this
+  const char *attemptText = TextFormat("Attempts: %d", attemps);
+  const char *attemptHigh = TextFormat("Low-Score: %u", attemptLow);
+  int attemptHighWidth = MeasureText(attemptHigh, Prompt.fsize);
+  int attemptWidth = MeasureText(attemptText, Prompt.fsize);
+  int attemptHighX = screenWidth / 2 - attemptHighWidth / 2;
+  int attemptX = screenWidth / 2 - attemptWidth / 2;
+
+  BeginDrawing();
+
+  ClearBackground(BLACK);
+  DrawRectangleRec(inputBox, LIGHTGRAY);
+  DrawText(input, inputBox.x + 5, inputBox.y + 5, Prompt.fsize, MAGENTA);
+
+  DrawText(TextFormat("%s", Prompt.promptText), Prompt.x, Prompt.y,
+           Prompt.fsize, Prompt.promptColor);
+
+  if(strcmp(Prompt.promptText, "You Win!") == 0)
+    {
+      DrawText(TextFormat("%s", Prompt.promptText), Prompt.x, Prompt.y,
+               Prompt.fsize, Prompt.promptColor);
+
+      DrawText(attemptText, attemptX, Prompt.y + 50, Prompt.fsize, WHITE);
+      DrawText(attemptHigh, attemptHighX, Prompt.y + 100, Prompt.fsize, WHITE);
+
+      Prompt.width = MeasureText("Replay?", Prompt.fsize);
+      Prompt.x = screenWidth / 2 - Prompt.width / 2;
+
+      DrawText("Replay?", Prompt.x, inputBox.y, Prompt.fsize, BLUE);
+    }
+
+  EndDrawing();
 }
