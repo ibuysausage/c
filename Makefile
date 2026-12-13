@@ -3,7 +3,7 @@ CFLAGS = -std=c99 -Wall -Wextra -g
 
 RAYLIB ?= ./raylib-6.2/src/
 
-FILES = main avg guess ls name vol-area gui-guess triangle
+FILES = main avg guess ls name vol-area triangle
 
 all: $(FILES)
 
@@ -16,8 +16,8 @@ main: main.c
 avg: avg.c
 	$(CC) -o avg avg.c $(CFLAGS)
 
-guess: guessing/guess.c
-	$(CC) -o guess guessing/guess.c $(CFLAGS)
+guess: guess.c
+	$(CC) -o guess guess.c $(CFLAGS)
 
 ls: ls.c
 	$(CC) -o ls ls.c $(CFLAGS)
@@ -27,9 +27,6 @@ name: name.c
 
 vol-area: vol-area.c
 	$(CC) -o vol-area vol-area.c $(CFLAGS)
-
-gui-guess: guessing/gui-guess.c
-	$(CC) -o gui-guess guessing/gui-guess.c guessing/functions.c $(CFLAGS) -I $(RAYLIB) -L $(RAYLIB) -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 
 triangle: triangle.c
 	$(CC) -o triangle triangle.c $(CFLAGS) -I $(RAYLIB) -L $(RAYLIB) -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
