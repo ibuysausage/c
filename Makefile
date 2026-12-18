@@ -3,7 +3,7 @@ CFLAGS = -std=c99 -Wall -Wextra -g
 
 RAYLIB ?= ./raylib-6.2/src/
 
-FILES = main avg guess ls name vol-area triangle
+FILES = main avg guess ls name vol-area triangle file-test
 
 all: $(FILES)
 
@@ -15,6 +15,9 @@ main: main.c
 
 avg: avg.c
 	$(CC) -o avg avg.c $(CFLAGS)
+
+fopen-ex: file-test.c
+	$(CC) -o fopen-ex file-test.c $(CFLAGS)
 
 guess: guess.c
 	$(CC) -o guess guess.c $(CFLAGS)

@@ -1,10 +1,17 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 int main(void)
 {
-  int i = 10;
-  int *pi = &i;
+  FILE *del;
+  char contents[50];
+  char path[50];
+  char *home = getenv("HOME");
+  sprintf(path, "%s/.cache/del.txt", home);
+  del = fopen(path, "r");
 
-  printf("%p", pi);
+  while(fgets(contents, sizeof(contents), del) != NULL)
+    printf("%s", contents);
+  fclose(del);
   return 0;
 }
