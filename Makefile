@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -std=c99 -Wall -Wextra -g
 
-FILES = main avg guess ls name vol-area triangle file-test
+FILES = main avg guess ls name vol-area file-test
 
 all: $(FILES)
 

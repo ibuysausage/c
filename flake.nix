@@ -1,5 +1,5 @@
 {
-  description = "Raylib development environment";
+  description = "A Nix-flake-based Node.js development environment";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -13,30 +13,22 @@
     system = "x86_64-linux";
   in {
     devShells."${system}".default = let
-      pkgs = import nixpkgs {
-        inherit system;
-      };
+      pkgs = import nixpkgs {inherit system;};
     in
       pkgs.mkShell {
-        packages = [
-          pkgs.libGL
-
-          # X11 dependencies
-          pkgs.libx11
-          pkgs.libx11.dev
-          pkgs.libxcursor
-          pkgs.libxi
-          pkgs.libxinerama
-          pkgs.libxrandr
-
-          pkgs.pkg-config
-          pkgs.gnumake
-          pkgs.automake
-          pkgs.autoconf
+        packages = with pkgs; [
+          git
+          bear
         ];
 
-        # Audio dependencies
-        LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [pkgs.alsa-lib];
+        nativeBuildInputs = [
+          pkgs.gcc
+          pkgs.gnumake
+        ];
+
+        shellHook = ''
+          bear -- make
+        '';
       };
   };
 }
