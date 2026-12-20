@@ -24,6 +24,8 @@
         nativeBuildInputs = [
           pkgs.gcc
           pkgs.gnumake
+          pkgs.automake
+          pkgs.autoconf
         ];
 
         shellHook = ''
