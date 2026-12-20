@@ -1,8 +1,6 @@
 CC = gcc
 CFLAGS = -std=c99 -Wall -Wextra -g
 
-RAYLIB ?= ./raylib-6.2/src/
-
 FILES = main avg guess ls name vol-area triangle file-test
 
 all: $(FILES)
@@ -30,6 +28,3 @@ name: name.c
 
 vol-area: vol-area.c
 	$(CC) -o vol-area vol-area.c $(CFLAGS)
-
-triangle: triangle.c
-	$(CC) -o triangle triangle.c $(CFLAGS) -I $(RAYLIB) -L $(RAYLIB) -lraylib -lGL -lm -lpthread -ldl -lrt -lX11

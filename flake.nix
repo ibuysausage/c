@@ -29,8 +29,10 @@
           pkgs.libxinerama
           pkgs.libxrandr
 
-          # Uncomment the line below if you want to build Raylib with web support
-          # pkgs.emscripten
+          pkgs.pkg-config
+          pkgs.gnumake
+          pkgs.automake
+          pkgs.autoconf
         ];
 
         # Audio dependencies

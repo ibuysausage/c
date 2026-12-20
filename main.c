@@ -13,5 +13,6 @@ int main(void)
   while(fgets(contents, sizeof(contents), del) != NULL)
     printf("%s", contents);
   fclose(del);
+
   return 0;
 }
