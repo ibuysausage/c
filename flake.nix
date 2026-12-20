@@ -26,6 +26,7 @@
           pkgs.gnumake
           pkgs.automake
           pkgs.autoconf
+          pkgs.pkg-config
         ];
 
         shellHook = ''

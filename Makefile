@@ -8,23 +8,23 @@ all: $(FILES)
 clean:
 	rm -rf $(FILES)
 
-main: main.c
-	$(CC) -o main main.c $(CFLAGS)
+main: src/main.c
+	$(CC) -o bin/main src/main.c $(CFLAGS)
 
-avg: avg.c
-	$(CC) -o avg avg.c $(CFLAGS)
+avg: src/avg.c
+	$(CC) -o bin/avg src/avg.c $(CFLAGS)
 
-fopen-ex: file-test.c
-	$(CC) -o fopen-ex file-test.c $(CFLAGS)
+file-test: src/file-test.c
+	$(CC) -o bin/file-test src/file-test.c $(CFLAGS)
 
-guess: guess.c
-	$(CC) -o guess guess.c $(CFLAGS)
+guess: src/guess.c
+	$(CC) -o bin/guess src/guess.c $(CFLAGS)
 
-ls: ls.c
-	$(CC) -o ls ls.c $(CFLAGS)
+ls: src/ls.c
+	$(CC) -o bin/ls src/ls.c $(CFLAGS)
 
-name: name.c
-	$(CC) -o name name.c $(CFLAGS)
+name: src/name.c
+	$(CC) -o bin/name src/name.c $(CFLAGS)
 
-vol-area: vol-area.c
-	$(CC) -o vol-area vol-area.c $(CFLAGS)
+vol-area: src/vol-area.c
+	$(CC) -o bin/vol-area src/vol-area.c $(CFLAGS)

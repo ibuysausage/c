@@ -1,1 +1,107 @@
-[]
+[
+  {
+    "file": "src/main.c",
+    "arguments": [
+      "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "bin/main",
+      "src/main.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "bin/main"
+  },
+  {
+    "file": "src/avg.c",
+    "arguments": [
+      "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "bin/avg",
+      "src/avg.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "bin/avg"
+  },
+  {
+    "file": "src/guess.c",
+    "arguments": [
+      "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "bin/guess",
+      "src/guess.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "bin/guess"
+  },
+  {
+    "file": "src/ls.c",
+    "arguments": [
+      "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "bin/ls",
+      "src/ls.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "bin/ls"
+  },
+  {
+    "file": "src/name.c",
+    "arguments": [
+      "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "bin/name",
+      "src/name.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "bin/name"
+  },
+  {
+    "file": "src/vol-area.c",
+    "arguments": [
+      "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "bin/vol-area",
+      "src/vol-area.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "bin/vol-area"
+  },
+  {
+    "file": "src/file-test.c",
+    "arguments": [
+      "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "bin/file-test",
+      "src/file-test.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "bin/file-test"
+  }
+]
