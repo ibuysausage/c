@@ -4,7 +4,7 @@
     "arguments": [
       "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
       "-o",
-      "bin/main",
+      "main",
       "src/main.c",
       "-std=c99",
       "-Wall",
@@ -12,14 +12,14 @@
       "-g"
     ],
     "directory": "/home/byte/c",
-    "output": "bin/main"
+    "output": "main"
   },
   {
     "file": "src/avg.c",
     "arguments": [
       "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
       "-o",
-      "bin/avg",
+      "avg",
       "src/avg.c",
       "-std=c99",
       "-Wall",
@@ -27,14 +27,14 @@
       "-g"
     ],
     "directory": "/home/byte/c",
-    "output": "bin/avg"
+    "output": "avg"
   },
   {
     "file": "src/guess.c",
     "arguments": [
       "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
       "-o",
-      "bin/guess",
+      "guess",
       "src/guess.c",
       "-std=c99",
       "-Wall",
@@ -42,14 +42,14 @@
       "-g"
     ],
     "directory": "/home/byte/c",
-    "output": "bin/guess"
+    "output": "guess"
   },
   {
     "file": "src/ls.c",
     "arguments": [
       "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
       "-o",
-      "bin/ls",
+      "ls",
       "src/ls.c",
       "-std=c99",
       "-Wall",
@@ -57,14 +57,14 @@
       "-g"
     ],
     "directory": "/home/byte/c",
-    "output": "bin/ls"
+    "output": "ls"
   },
   {
     "file": "src/name.c",
     "arguments": [
       "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
       "-o",
-      "bin/name",
+      "name",
       "src/name.c",
       "-std=c99",
       "-Wall",
@@ -72,14 +72,14 @@
       "-g"
     ],
     "directory": "/home/byte/c",
-    "output": "bin/name"
+    "output": "name"
   },
   {
     "file": "src/vol-area.c",
     "arguments": [
       "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
       "-o",
-      "bin/vol-area",
+      "vol-area",
       "src/vol-area.c",
       "-std=c99",
       "-Wall",
@@ -87,14 +87,14 @@
       "-g"
     ],
     "directory": "/home/byte/c",
-    "output": "bin/vol-area"
+    "output": "vol-area"
   },
   {
     "file": "src/file-test.c",
     "arguments": [
       "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
       "-o",
-      "bin/file-test",
+      "file-test",
       "src/file-test.c",
       "-std=c99",
       "-Wall",
@@ -102,6 +102,6 @@
       "-g"
     ],
     "directory": "/home/byte/c",
-    "output": "bin/file-test"
+    "output": "file-test"
   }
 ]

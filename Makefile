@@ -3,6 +3,8 @@ CFLAGS = -std=c99 -Wall -Wextra -g
 
 FILES = main avg guess ls name vol-area file-test
 
+.PHONY: clean
+
 all: $(FILES)
 
 clean:
@@ -12,7 +14,7 @@ main: src/main.c
 	$(CC) -o $@ $^ $(CFLAGS)
 
 avg: src/avg.c
-	$(CC) -o bin/avg $^ $(CFLAGS)
+	$(CC) -o $@ $^ $(CFLAGS)
 
 file-test: src/file-test.c
 	$(CC) -o $@ $^ $(CFLAGS)

@@ -26,10 +26,6 @@
           pkgs.gnumake
           pkgs.pkg-config
         ];
-
-        shellHook = ''
-          bear -- make
-        '';
       };
   };
 }
