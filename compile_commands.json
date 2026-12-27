@@ -103,5 +103,20 @@
     ],
     "directory": "/home/byte/c",
     "output": "file-test"
+  },
+  {
+    "file": "src/fork.c",
+    "arguments": [
+      "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0/bin/gcc",
+      "-o",
+      "fork",
+      "src/fork.c",
+      "-std=c99",
+      "-Wall",
+      "-Wextra",
+      "-g"
+    ],
+    "directory": "/home/byte/c",
+    "output": "fork"
   }
 ]

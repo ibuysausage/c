@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -std=c99 -Wall -Wextra -g
 
-FILES = main avg guess ls name vol-area file-test
+FILES = main avg guess ls name vol-area file-test fork
 
 .PHONY: clean
 
@@ -29,4 +29,7 @@ name: src/name.c
 	$(CC) -o $@ $^ $(CFLAGS)
 
 vol-area: src/vol-area.c
+	$(CC) -o $@ $^ $(CFLAGS)
+
+fork: src/fork.c
 	$(CC) -o $@ $^ $(CFLAGS)
