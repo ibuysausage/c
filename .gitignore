@@ -10,5 +10,6 @@ name
 vol-area
 triangle
 file-test
+fork
 test
 test.c
