@@ -1,5 +1,8 @@
+// TODO: proper wait and error handling
+
 #include <stdio.h>
 #include <sys/types.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 int main(void)
@@ -10,9 +13,21 @@ int main(void)
   // from child pov child pid is 0
   printf("Parent pid: %d Child pid: %d\n", getpid(), blah);
 
-  char *argv[] = { "ls", "-la", NULL };
-  if(blah == 0)
-    execvp(argv[0], argv);
+  // Remember pid is 0 if it is run from child.
+  if(blah == -1)
+    {
+      return 1;
+    }
+  else if(blah == 0)
+    {
+      execlp("ls", "ls", "-la", NULL);
+      _exit(1);
+      // exec REPLACES THE WHOLE process so it replaces all the memory.
+      // so this printf is gone.
+      // This is only running in the child because it is in the if blah == 0.
+      // If it is moved out it will work because the parent will run it.
+      printf("HIII");
+    }
 
   return 0;
 }
