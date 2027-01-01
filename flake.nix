@@ -1,8 +1,8 @@
 {
-  description = "A Nix-flake-based Node.js development environment";
+  description = "Nix Flake for this yeah bro";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixpkgs-unstable";
   };
 
   outputs = {
